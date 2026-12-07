@@ -152,6 +152,21 @@
     }
 
 
+    /* Hiệu ứng mở mượt Hộp Quà Cưới QR */
+    .qr-collapse {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px);
+      transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, transform 0.4s ease, margin-top 0.4s ease;
+    }
+
+    .qr-collapse.open {
+      max-height: 920px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 1.5rem;
+    }
 
     /* Đường kẻ ánh vàng đồng */
     .gold-line {
@@ -738,10 +753,15 @@
           Những lời chúc phúc và sự hiện diện của Quý khách là món quà vô cùng ý nghĩa đối với chúng tôi.
         </p>
 
+        <!-- Nút bấm mở Hộp Quà Cưới -->
+        <button id="btnToggleGiftQr" type="button" onclick="toggleGiftQrBox()" aria-expanded="false" aria-controls="collapsibleQrContainer" class="inline-flex items-center justify-center gap-2 rounded-full border border-[#B57351] bg-white hover:bg-cardBg active:scale-95 px-7 py-2.5 text-[12.5px] tracking-[0.08em] uppercase text-ink font-medium shadow-sm transition">
+          <span>🎁</span>
+          <span id="btnToggleGiftQrText">MỞ HỘP QUÀ CƯỚI</span>
+        </button>
       </div>
 
-      <!-- Khung 2 QR Chú Rể & Cô Dâu -->
-      <div class="mt-4">
+      <!-- Khung QR (Mặc định ẩn, bấm nút mới mở mượt) -->
+      <div id="collapsibleQrContainer" class="qr-collapse">
         <div class="gap-3 text-center pt-1">
           <!-- QR Chú Rể -->
           <!-- <div class="bg-white border border-[#C5A059]/60 rounded-[18px] p-3.5 shadow-sm flex flex-col items-center">
@@ -1040,7 +1060,18 @@
     }
 
     // 6. Đóng / Mở mượt khung 2 mã QR Hộp Quà Cưới
+    let isGiftQrExpanded = false;
+    function toggleGiftQrBox() {
+      const container = document.getElementById('collapsibleQrContainer');
+      const btnText = document.getElementById('btnToggleGiftQrText');
+      const btn = document.getElementById('btnToggleGiftQr');
+      if (!container || !btn || !btnText) return;
 
+      isGiftQrExpanded = !isGiftQrExpanded;
+      container.classList.toggle('open', isGiftQrExpanded);
+      btn.setAttribute('aria-expanded', String(isGiftQrExpanded));
+      btnText.textContent = isGiftQrExpanded ? 'THU GỌN HỘP QUÀ CƯỚI' : 'MỞ HỘP QUÀ CƯỚI';
+    }
 
     // 7. Chế độ thay ảnh trực tiếp từ máy người dùng
     let isPhotoEditMode = false;
