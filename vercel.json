@@ -2,6 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/nha-gai/:variant", "destination": "/nha-gai/index.html" }
+    { "source": "/nha-gai/:variant", "destination": "/nha-gai" }
   ]
 }
