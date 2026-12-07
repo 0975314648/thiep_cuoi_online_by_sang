@@ -4,6 +4,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NGÔ THU &amp; NGUYỄN SÁNG WEDDING | 20.12.2026</title>
 
+  <!-- Biến thể link: /nha-gai/1 -> ẩn cụm Hộp Mừng Cưới (QR) -->
+  <style>html.no-gift #weddingGiftSection { display: none !important; }</style>
+  <script>
+    (function () {
+      var HIDE_GIFT_VARIANTS = ['1']; // thêm mã khác vào đây nếu cần, vd: ['1', '2']
+      var m = window.location.pathname.match(/\/nha-gai\/([^\/]+)\/?$/);
+      if (m && HIDE_GIFT_VARIANTS.indexOf(m[1]) !== -1) {
+        document.documentElement.classList.add('no-gift');
+      }
+    })();
+  </script>
+
   <!-- Open Graph Meta Tags cho Zalo / Facebook Share -->
   <meta property="og:title" content="NGÔ THU &amp; NGUYỄN SÁNG WEDDING | 20.12.2026">
   <meta property="og:description" content="Trân trọng kính mời Quý khách tham dự Lễ Thành Hôn của Ngô Thu &amp; Nguyễn Sáng vào ngày 20.12.2026 (12/11/2026 Âm lịch)">
